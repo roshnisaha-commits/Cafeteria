@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#090806">
+<title>Hotel Cafeteria | Digital Menu</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --gold:#edc95d;
+ --gold2:#b58b38;
+ --cream:#fff5df;
+ --muted:#b9ad96;
+ --bg:#090806;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream)}
+body{
+ min-height:100svh;display:flex;flex-direction:column;align-items:center;
+ font-family:"DM Sans",sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#392a13 0%,#171108 34%,#080806 78%);
+ overflow:hidden
+}
+header{
+ width:min(520px,100%);
+ padding:calc(13px + env(safe-area-inset-top)) 18px 12px;
+ display:flex;align-items:center;justify-content:space-between
+}
+.brand{font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+.counter{font-size:11px;color:var(--muted);letter-spacing:.12em}
+.stage{
+ width:min(520px,100%);
+ height:calc(100svh - 125px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ min-height:440px;max-height:780px;position:relative;perspective:1800px;padding:0 12px
+}
+.book{position:absolute;inset:0 12px;transform-style:preserve-3d}
+.page{
+ position:absolute;inset:0;border:1px solid #92712f;
+ border-radius:9px 13px 13px 9px;
+ background:linear-gradient(145deg,#1d190f,#0d0c09 60%,#171208);
+ box-shadow:inset 5px 0 12px #0008,0 18px 35px #0008;
+ transform-origin:left center;transform-style:preserve-3d;
+ backface-visibility:hidden;overflow:hidden;
+ transition:transform .82s cubic-bezier(.2,.72,.18,1)
+}
+.page:before{
+ content:"";position:absolute;inset:9px;border:1px solid #98752e;
+ border-radius:5px 9px 9px 5px;pointer-events:none;opacity:.8;z-index:3
+}
+.page:after{
+ content:"";position:absolute;inset:0;
+ background:radial-gradient(circle at 90% 8%,#e7c45d12,transparent 32%),radial-gradient(circle at 5% 90%,#e7c45d0c,transparent 35%);
+ pointer-events:none
+}
+.page.flipped{transform:rotateY(-180deg)}
+.page-inner{
+ height:100%;overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#80632d transparent;
+ padding:clamp(27px,7vw,42px) clamp(23px,6vw,34px) 25px;
+ position:relative
+}
+.cover .page-inner{
+ display:flex;flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;overflow:hidden
+}
+.eyebrow{
+ font:700 9px "DM Sans",sans-serif;color:var(--gold);
+ letter-spacing:.32em;text-transform:uppercase
+}
+.logo{
+ font:700 clamp(82px,23vw,116px)/.9 "Playfair Display",Georgia,serif;
+ letter-spacing:-.09em;color:var(--gold);
+ text-shadow:0 5px 28px #c38d3145;margin:20px 0
+}
+.cover h1{
+ font:700 clamp(23px,6.5vw,34px)/1.1 "Playfair Display",Georgia,serif;
+ letter-spacing:.13em;text-transform:uppercase;margin:0;color:var(--cream)
+}
+.cover .tagline{
+ font:600 9px "DM Sans",sans-serif;letter-spacing:.28em;
+ color:var(--gold);margin-top:13px;text-transform:uppercase
+}
+.cover .ornament{
+ width:115px;height:1px;
+ background:linear-gradient(90deg,transparent,var(--gold),transparent);
+ margin:25px 0
+}
+.cover .welcome{
+ font:500 10px "DM Sans",sans-serif;color:var(--muted);
+ letter-spacing:.18em;line-height:2
+}
+.cover-food{display:flex;gap:20px;align-items:center;margin-top:30px}
+.cover-food span{
+ font-size:clamp(27px,8vw,38px);display:inline-block;
+ filter:drop-shadow(0 5px 9px #d9a83c44);
+ animation:foodFloat 3s ease-in-out infinite
+}
+.cover-food span:nth-child(2){animation-delay:.45s}
+.cover-food span:nth-child(3){animation-delay:.9s}
+@keyframes foodFloat{
+ 0%,100%{transform:translateY(0) rotate(-7deg)}
+ 50%{transform:translateY(-12px) rotate(7deg)}
+}
+.section-top{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:10px;margin-bottom:5px
+}
+.section-top .eyebrow{font-size:9px}
+.food-art{
+ height:105px;margin:4px 0 15px;position:relative;overflow:hidden;
+ border-radius:8px;border:1px solid #9b782f55;
+ background:linear-gradient(110deg,#2a2112,#171208 60%,#30230e);
+ display:flex;align-items:center;justify-content:center;
+ gap:clamp(12px,5vw,28px)
+}
+.food-art:before,.food-art:after{
+ content:"";position:absolute;width:150px;height:150px;
+ border:1px solid #e7c45d22;border-radius:50%;
+ animation:orbit 14s linear infinite
+}
+.food-art:after{width:95px;height:95px;animation-direction:reverse}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.food-art span{
+ position:relative;z-index:1;font-size:clamp(28px,9vw,42px);
+ filter:drop-shadow(0 6px 8px #0009);
+ animation:foodFloat 3.2s ease-in-out infinite
+}
+.food-art span:nth-child(2){animation-delay:.5s}
+.food-art span:nth-child(3){animation-delay:1s}
+h2{
+ font:700 clamp(27px,8vw,35px)/1 "Playfair Display",Georgia,serif;
+ letter-spacing:.035em;color:var(--gold);margin:0 0 11px
+}
+.rule{
+ height:1px;background:linear-gradient(90deg,var(--gold),#8e6c2c22);
+ margin-bottom:16px
+}
+.items{position:relative;z-index:1}
+.item{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;
+ align-items:start;gap:12px;padding:11px 0;
+ border-bottom:1px solid #b18a3d25;
+ font:500 14px/1.4 "DM Sans",sans-serif
+}
+.item:last-child{border-bottom:0}
+.name{color:#fff4df;letter-spacing:.005em}
+.price{
+ white-space:nowrap;color:var(--gold);font-weight:700;
+ text-align:right;font-size:13px;font-variant-numeric:tabular-nums
+}
+.table-head{
+ display:grid;grid-template-columns:minmax(0,1fr) 1fr 1fr;gap:7px;
+ padding:0 0 8px;border-bottom:1px solid #80632d;color:var(--gold);
+ font:700 10px "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase
+}
+.item.multi{grid-template-columns:minmax(0,1fr) 1fr 1fr;gap:7px}
+.item.multi .price{font-size:11px;white-space:normal;overflow-wrap:anywhere}
+.footer{
+ padding-top:19px;text-align:right;color:#9c7b3b;
+ font:700 9px "DM Sans",sans-serif;letter-spacing:.2em
+}
+.controls{
+ width:min(520px,100%);display:flex;align-items:center;
+ gap:12px;padding:10px 18px 0;font-family:"DM Sans",sans-serif
+}
+button{
+ flex:0 0 auto;border:1px solid #94712f;
+ background:linear-gradient(135deg,#211a0d,#100e09);
+ color:var(--gold);border-radius:30px;padding:11px 15px;
+ font:700 10px "DM Sans",sans-serif;letter-spacing:.1em;cursor:pointer
+}
+button:active{transform:scale(.96)}
+button:disabled{opacity:.28}
+.dots{
+ display:flex;align-items:center;justify-content:center;
+ gap:5px;flex:1;min-width:0
+}
+.dot{width:5px;height:5px;border-radius:50%;background:#66532e;flex:none;transition:all .25s}
+.dot.active{width:18px;border-radius:8px;background:var(--gold)}
+.hint{
+ font:700 8px "DM Sans",sans-serif;color:#a99a7d;
+ letter-spacing:.16em;text-align:center;
+ padding:7px 10px calc(8px + env(safe-area-inset-bottom))
+}
+@media(max-height:620px){
+ .stage{height:calc(100svh - 112px);min-height:390px}
+ .page-inner{padding-top:20px}
+ .food-art{height:75px;margin:2px 0 10px}
+ .food-art span{font-size:28px}
+ .item{padding:8px 0}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="brand">Hotel Cafeteria · Digital Menu</div>
+ <div class="counter" id="counter">01 / 12</div>
+</header>
+
+<main class="stage" aria-label="Hotel Cafeteria digital menu">
+ <div class="book" id="book"></div>
+</main>
+
+<nav class="controls" aria-label="Page controls">
+ <button id="prev" type="button" disabled>← BACK</button>
+ <div class="dots" id="dots"></div>
+ <button id="next" type="button">NEXT →</button>
+</nav>
+<div class="hint">SWIPE TO TURN THE PAGE · TAP NEXT TO EXPLORE</div>
+
+<script>
+const pages=[
+ {cover:true},
+ {title:"Breakfast",icon:"🥞",art:["🥞","🍳","🥐"],items:[["Ghugni-muri","Rs.20"],["Puri-sabji-jalebi","Rs.50"],["Aloo paratha","Rs.50"],["Aloo paratha + dahi","Rs.70"],["Paneer paratha","Rs.80"],["Maggi","Rs.50"],["Plain pasta","Rs.60"]]},
+ {title:"Beverages",icon:"☕",art:["☕","🫖","🧋"],items:[["Normal tea","Rs.10"],["Special tea","Rs.25"],["Special tea (matir bhar)","Rs.20"],["Red tea","Rs.20"],["Lemon tea","Rs.25"],["Green tea","Rs.25"],["Black coffee","Rs.20"],["Hot coffee","Rs.50"],["Cold coffee","Rs.70"]]},
+ {title:"Snacks",icon:"🍟",art:["🍟","🍗","🧀"],columns:true,items:[["Veg pakora","Rs.100 (8piece)","Rs.50(4piece)"],["French fries","Rs.100","-"],["Paneer pakora","Rs.200(8piece)","Rs.100(4piece)"],["Cheese pakora","Rs.200(8piece)","Rs.100(4piece)"],["Chicken pakora","Rs.180(8piece)","Rs.100(4piece)"],["Chicken lollipop","Rs.240(4piece)","Rs.120(2piece)"],["Chicken Crispy","Rs.200","-"],["Chicken dry-fry","Rs.200(8piece)","-"],["Chicken fry","Rs.200","-"],["Chicken 65","Rs.200","-"]]},
+ {title:"Noodles",icon:"🍜",art:["🍜","🥢","🌶️"],columns:true,items:[["Veg chowmein","Rs.80","Rs.40"],["Egg chowmein","Rs.100","Rs.50"],["Egg chicken chowmein","Rs.200","Rs.100"],["Mixed chowmein","Rs.220","-"],["Veg schezwan hakka noodles","Rs.120","-"],["Egg schezwan hakka noodles","Rs.150","-"],["Chicken schezwan hakka noodles","Rs.180","-"]]},
+ {title:"Chinese (Veg)",icon:"🥢",art:["🥡","🥦","🥢"],items:[["Veg Manchurian","Rs.150"],["Paneer chilli","Rs.200"],["Chilli mushroom","Rs.200"],["Baby corn","Rs.200"]]},
+ {title:"Chinese (Non-Veg)",icon:"🍗",art:["🍗","🍖","🥡"],items:[["Chilli chicken","Rs.200"],["Chicken manchurian","Rs.200"]]},
+ {title:"Pasta",icon:"🍝",art:["🍝","🍅","🧀"],columns:true,items:[["White sauce pasta","Rs.320","Rs.160"],["Red sauce pasta","Rs.300","Rs.150"]]},
+ {title:"Roll",icon:"🌯",art:["🌯","🥬","🌶️"],items:[["Egg roll","Rs.50"],["Double egg roll","Rs.60"],["Paneer roll","Rs.100"],["Chicken roll","Rs.100"],["Egg chicken roll","Rs.120"]]},
+ {title:"Soup",icon:"🍲",art:["🍲","🥕","🥄"],items:[["Veg soup","Rs.100"],["Egg soup","Rs.120"],["Chicken soup","Rs.150"],["Chicken clear soup","Rs.150"],["Mixed soup","Rs.170"]]},
+ {title:"Drinks",icon:"🥤",art:["🥤","🍋","🧊"],items:[["Warm Milk","Rs.50"],["Lassi","Rs.50"],["Masala soda","Rs.50"]]},
+ {title:"Kebabs",icon:"🍢",art:["🍢","🍗","🍋"],items:[["Tandoori Chicken","Rs.500"],["Chicken tikka","Rs.250 (6piece)"],["Paneer tikka","Rs.200 (6piece)"],["Chicken leg kebab","Full: Rs.280(4piece) · Half: Rs.150(2piece)"]]}
+];
+
+const book=document.getElementById("book");
+const dots=document.getElementById("dots");
+
+pages.forEach((p,i)=>{
+ const page=document.createElement("section");
+ page.className="page"+(p.cover?" cover":"");
+ page.style.zIndex=pages.length-i;
+
+ let content;
+
+ if(p.cover){
+  content=`<div class="page-inner">
+   <div class="eyebrow">Welcome to</div>
+   <div class="logo">HC</div>
+   <h1>Hotel Cafeteria</h1>
+   <div class="tagline">Food · Comfort · Hospitality</div>
+   <div class="ornament"></div>
+   <div class="welcome">GOOD FOOD. GOOD MOOD.<br>YOUR TABLE STARTS HERE.</div>
+   <div class="cover-food"><span>🍽️</span><span>✨</span><span>🍴</span></div>
+  </div>`;
+ }else{
+  const rows=p.items.map(row=>p.columns
+   ?`<div class="item multi"><span class="name">${row[0]}</span><span class="price">${row[1]}</span><span class="price">${row[2]}</span></div>`
+   :`<div class="item"><span class="name">${row[0]}</span><span class="price">${row[1]}</span></div>`
+  ).join("");
+
+  const art=p.art.map(emoji=>`<span>${emoji}</span>`).join("");
+
+  content=`<div class="page-inner">
+   <div class="section-top">
+    <span class="eyebrow">Hotel Cafeteria · Menu</span>
+    <span class="food-icon">${p.icon}</span>
+   </div>
+   <div class="food-art" aria-hidden="true">${art}</div>
+   <h2>${p.title}</h2>
+   <div class="rule"></div>
+   ${p.columns?'<div class="table-head"><span>Item</span><span>Full</span><span>Half</span></div>':""}
+   <div class="items">${rows}</div>
+   <div class="footer">${String(i).padStart(2,"0")} · HOTEL CAFETERIA</div>
+  </div>`;
+ }
+
+ page.innerHTML=content;
+ book.appendChild(page);
+
+ const dot=document.createElement("span");
+ dot.className="dot"+(i===0?" active":"");
+ dots.appendChild(dot);
+});
+
+let current=0;
+const pageEls=[...document.querySelectorAll(".page")];
+const dotEls=[...dots.children];
+
+function update(){
+ document.getElementById("counter").textContent=
+  `${String(current+1).padStart(2,"0")} / ${String(pages.length).padStart(2,"0")}`;
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===pages.length-1;
+ dotEls.forEach((dot,i)=>dot.classList.toggle("active",i===current));
+}
+
+function show(next){
+ next=Math.max(0,Math.min(pages.length-1,next));
+ if(next===current)return;
+
+ if(next>current){
+  for(let i=current;i<next;i++)pageEls[i].classList.add("flipped");
+ }else{
+  for(let i=current-1;i>=next;i--)pageEls[i].classList.remove("flipped");
+ }
+
+ current=next;
+ update();
+}
+
+document.getElementById("next").addEventListener("click",()=>show(current+1));
+document.getElementById("prev").addEventListener("click",()=>show(current-1));
+
+let startX=0,startY=0;
+
+document.querySelector(".stage").addEventListener("touchstart",e=>{
+ startX=e.changedTouches[0].clientX;
+ startY=e.changedTouches[0].clientY;
+},{passive:true});
+
+document.querySelector(".stage").addEventListener("touchend",e=>{
+ const dx=e.changedTouches[0].clientX-startX;
+ const dy=e.changedTouches[0].clientY-startY;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(current+(dx<0?1:-1));
+},{passive:true});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")show(current+1);
+ if(e.key==="ArrowLeft")show(current-1);
+});
+
+update();
+</script>
+</body>
+</html>
